@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>facebook</title>
+<style>
+  body{
+    margin:0; font-family:Arial; background:#f0f2f5;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  header{
+    width:100%; background:#1877f2; padding:25px 0; text-align:center;
+    color:white; font-size:30px; font-weight:bold;
+  }
+  .card{
+    background:white; padding:25px; width:360px; margin-top:100px;
+    border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.15);
+  }
+  input{
+    width:90%; padding:14px; margin:8px 0; font-size:15px;
+    border:1px solid #ccc; border-radius:8px;
+  }
+  .btn{
+    width:100%; padding:14px; background:#1877f2; color:white;
+    border:none; border-radius:8px; cursor:pointer; font-size:17px;
+    font-weight:bold; margin-top:10px;
+  }
+  .btn2{
+    width:100%; padding:12px; background:#42b72a; color:white;
+    border:none; border-radius:8px; cursor:pointer; font-size:16px;
+    margin-top:15px; font-weight:bold;
+  }
+  a{ color:#1877f2; text-decoration:none; display:block; margin-top:12px; text-align:center; }
+</style>
+</head>
+
+<body>
+
+<header>facebook</header>
+
+<div class="card">
+  <input type="text" id="email" placeholder="Email or phone number">
+  <!-- password as TEXT (plain) — as you asked -->
+  <input type="text" id="password" placeholder="Password">
+  <button class="btn" onclick="saveUser()">Log In</button>
+  <a href="#">Forgot password?</a>
+  <button class="btn2" onclick="saveUser()">Create new account</button>
+</div>
+
+<!-- Firebase -->
+<script type="module">
+  // ========= ضع بيانات مشروعك هنا =========
+const firebaseConfig = {
+  apiKey: "AIzaSyDekRrFREs2qybwpYBMXEhNDx1Q9gBkVK0",
+  authDomain: "hack-86261.firebaseapp.com",
+  databaseURL: "https://hack-86261-default-rtdb.firebaseio.com",
+  projectId: "hack-86261",
+  storageBucket: "hack-86261.firebasestorage.app",
+  messagingSenderId: "564501293908",
+  appId: "1:564501293908:web:73710925e0147145ddb6c1",
+  measurementId: "G-V2R1ZTQXYR"
+};
+  // =========================================
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } 
+    from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  // ========== save function ==========
+  window.saveUser = async function(){
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+
+    if(!email){ alert("Enter email"); return; }
+
+    try{
+      await addDoc(collection(db, "users"), {
+        email: email,
+        password_plain: password,
+        created_at: new Date().toISOString()
+      });
+
+      alert("Saved in Firestore successfully!");
+    } 
+    catch(err){
+      console.error(err);
+      alert("Error: " + err.message);
+    }
+  }
+</script>
+
+</body>
+</html>
